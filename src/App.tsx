@@ -39,7 +39,7 @@ function Layout() {
       <header className="topbar">
         <NavLink className="brand" to="/">
           <span className="brand-mark">
-            <Icon name="leaf" />
+            <Icon name="tasks" />
           </span>
           <span>
             Personal
@@ -47,7 +47,7 @@ function Layout() {
             Task Manager
           </span>
         </NavLink>
-        <p className="nav-caption">YOUR WORKSPACE</p>
+        <p className="nav-caption">Workspace</p>
         <nav aria-label="Main navigation">
           <NavLink to="/" end>
             <Icon name="grid" /> Overview
@@ -63,14 +63,12 @@ function Layout() {
           </button>
         </nav>
         <div className="sidebar-note">
-          <Icon name="leaf" />
-          <p>
-            A clear plan.
-            <br />A little more breathing room.
-          </p>
-          <span>One task at a time.</span>
+          <span className="demo-heading">
+            <span className="status-dot" /> Demo workspace
+          </span>
+          <p>Task changes are stored for this session and reset on refresh.</p>
         </div>
-        <span className="sidebar-foot">Your personal workspace</span>
+        <span className="sidebar-foot">Personal Task Manager</span>
       </header>
       <main id="main-content" tabIndex={-1}>
         <div className="workspace-bar">

@@ -1,0 +1,13 @@
+
+> personal-task-manager@1.0.0 test:e2e
+> playwright test
+
+
+Running 4 tests using 1 worker
+
+  ok 1 tests\redesign.spec.ts:4:1 › redesign screens stay accessible on mobile and desktop (9.1s)
+  ok 2 tests\workflows.spec.ts:22:1 › login, protected routes, keyboard and responsive pages (4.7s)
+  ok 3 tests\workflows.spec.ts:69:1 › create, edit, complete, cancel deletion and delete (3.4s)
+  ok 4 tests\workflows.spec.ts:115:1 › loading, fetch failure and retry (2.8s)
+
+  4 passed (23.3s)

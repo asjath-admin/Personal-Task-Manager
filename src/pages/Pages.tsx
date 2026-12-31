@@ -24,28 +24,30 @@ export function Login() {
       <section className="login-intro">
         <span className="brand">
           <span className="brand-mark">
-            <Icon name="leaf" />
+            <Icon name="tasks" />
           </span>
           Personal Task Manager
         </span>
         <h1>
-          A little structure.
+          Everything you need.
           <br />
-          More room to focus.
+          One clear workspace.
         </h1>
-        <p>Keep your tasks, priorities and next steps in one place.</p>
+        <p>Plan your work, set priorities and keep track of what gets done.</p>
         <div className="login-art" aria-hidden="true">
           <div className="art-orbit" />
           <div className="art-card">
             <Icon name="check" />
-            <span>Space to focus.</span>
+            <span>Personal workspace</span>
             <div className="art-lines" />
           </div>
           <div className="art-leaf">
-            <Icon name="leaf" />
+            <Icon name="tasks" />
           </div>
         </div>
-        <span className="login-foot">Less scattered. More intentional.</span>
+        <span className="login-foot">
+          Personal Task Manager · React & TypeScript
+        </span>
       </section>
       <form
         className="panel form"
@@ -98,8 +100,10 @@ export function Login() {
 }
 export function Dashboard() {
   const tasks = useTasks((s) => s.tasks);
-  const completed = tasks.filter((task) => task.status === "Completed").length;
-  const completion = tasks.length
+  const completed = tasks.filter((t) => t.status === "Completed").length;
+  const pending = tasks.filter((t) => t.status === "Pending").length;
+  const active = tasks.filter((t) => t.status === "In progress").length;
+  const percentage = tasks.length
     ? Math.round((completed / tasks.length) * 100)
     : 0;
   const upcoming = [...tasks]
@@ -108,99 +112,118 @@ export function Dashboard() {
     .slice(0, 3);
   return (
     <>
-      <div className="overview-heading">
-        <span className="eyebrow">A LITTLE CLARITY FOR YOUR DAY</span>
-        <PageHeader title="Your overview">
-          <Link className="button" to="/tasks/new">
-            <Icon name="plus" /> Add task
-          </Link>
-        </PageHeader>
-      </div>
-      <section className="focus-banner" aria-label="Task progress">
-        <div>
-          <span className="hero-label">ROOM TO FOCUS</span>
-          <h2>
-            Small steps.
-            <br />
-            <em>Meaningful progress.</em>
-          </h2>
-          <p>One place for your plans. One next step at a time.</p>
-          <Link to="/tasks">
-            Find your next task <Icon name="arrow" />
-          </Link>
-        </div>
-        <div className="completion">
-          <div
-            className="progress-ring"
-            style={{ "--progress": `${completion}%` } as CSSProperties}
-          >
-            <div>
-              <strong>
-                {completion}
-                <small>%</small>
-              </strong>
-              <span>complete</span>
-            </div>
-          </div>
-          <p>
-            {completed} of {tasks.length} tasks completed
-          </p>
-        </div>
-      </section>
+      <PageHeader title="Your overview">
+        <Link className="button" to="/tasks/new">
+          <Icon name="plus" /> Add task
+        </Link>
+      </PageHeader>
+      <p className="page-description">
+        Your tasks, priorities and progress in one workspace.
+      </p>
       <section className="stats" aria-label="Task totals">
         {[
-          ["All tasks", tasks.length],
-          ["Pending", tasks.filter((t) => t.status === "Pending").length],
-          [
-            "In progress",
-            tasks.filter((t) => t.status === "In progress").length,
-          ],
-          ["Completed", tasks.filter((t) => t.status === "Completed").length],
-        ].map(([label, count]) => (
-          <article key={label}>
+          {
+            label: "All tasks",
+            count: tasks.length,
+            icon: "tasks" as const,
+            note: "In your workspace",
+          },
+          {
+            label: "Pending",
+            count: pending,
+            icon: "calendar" as const,
+            note: "Waiting to be started",
+          },
+          {
+            label: "In progress",
+            count: active,
+            icon: "grid" as const,
+            note: "Currently being worked on",
+          },
+          {
+            label: "Completed",
+            count: completed,
+            icon: "check" as const,
+            note: "Marked as finished",
+          },
+        ].map((item) => (
+          <article key={item.label}>
             <div className="stat-top">
-              <span>{label}</span>
-              <Icon
-                name={
-                  label === "Completed"
-                    ? "check"
-                    : label === "All tasks"
-                      ? "grid"
-                      : label === "Pending"
-                        ? "calendar"
-                        : "tasks"
-                }
-              />
+              <span>{item.label}</span>
+              <span className="stat-icon">
+                <Icon name={item.icon} />
+              </span>
             </div>
-            <strong>{String(count).padStart(2, "0")}</strong>
-            <span className="stat-note">
-              {label === "All tasks"
-                ? "Everything in your workspace"
-                : label === "Completed"
-                  ? "A little more done"
-                  : label === "Pending"
-                    ? "Ready when you are"
-                    : "Keep the momentum"}
-            </span>
+            <strong>{item.count}</strong>
+            <span className="stat-note">{item.note}</span>
           </article>
         ))}
       </section>
-      <PageHeader title="Next up" level={2}>
-        <Link to="/tasks">
-          View all tasks <Icon name="arrow" />
-        </Link>
-      </PageHeader>
-      {upcoming.length ? (
-        <div className="grid">
-          {upcoming.map((t) => (
-            <TaskCard key={t.id} task={t} />
-          ))}
-        </div>
-      ) : (
-        <EmptyState title="Nothing waiting">
-          <Link to="/tasks/new">Add a task</Link>
-        </EmptyState>
-      )}
+      <div className="dashboard-columns">
+        <section className="upcoming-section">
+          <PageHeader title="Next up" level={2}>
+            <Link to="/tasks">
+              View all tasks <Icon name="arrow" />
+            </Link>
+          </PageHeader>
+          <p className="section-description">
+            Unfinished tasks, ordered by due date.
+          </p>
+          {upcoming.length ? (
+            <div className="upcoming-list">
+              {upcoming.map((task) => (
+                <TaskCard key={task.id} task={task} />
+              ))}
+            </div>
+          ) : (
+            <EmptyState title="Nothing waiting">
+              <Link to="/tasks/new">Add a task</Link>
+            </EmptyState>
+          )}
+        </section>
+        <aside className="progress-panel panel">
+          <h2>Task progress</h2>
+          <p>Completion across your workspace</p>
+          <div className="progress-display">
+            <div
+              className="progress-ring"
+              style={{ "--progress": `${percentage}%` } as CSSProperties}
+            >
+              <div>
+                <strong>
+                  {percentage}
+                  <small>%</small>
+                </strong>
+                <span>Completed</span>
+              </div>
+            </div>
+          </div>
+          <div className="progress-caption">
+            <strong>
+              {completed} of {tasks.length} tasks
+            </strong>
+            <span>marked as completed</span>
+          </div>
+          <dl className="progress-legend">
+            {[
+              ["Pending", pending],
+              ["In progress", active],
+              ["Completed", completed],
+            ].map(([label, count]) => (
+              <div key={label}>
+                <dt>
+                  <span className="legend-dot" data-status={label} />
+                  {label}
+                </dt>
+                <dd>{count}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link className="progress-link" to="/tasks">
+            Manage tasks <Icon name="arrow" />
+          </Link>
+        </aside>
+      </div>
     </>
   );
 }
@@ -313,12 +336,12 @@ export function TaskEditor({ edit = false }: { edit?: boolean }) {
         />
         <aside className="editor-aside">
           <span className="aside-icon">
-            <Icon name="leaf" />
+            <Icon name="tasks" />
           </span>
           <h2>
-            Give your plans
+            Task details
             <br />
-            <em>a little direction.</em>
+            <em>A clear next step.</em>
           </h2>
           <p>
             A clear title helps you find the task later. Add the details you
