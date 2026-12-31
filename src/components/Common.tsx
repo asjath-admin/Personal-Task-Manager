@@ -1,22 +1,37 @@
+import { Icon } from "./Icon";
 import type { ReactNode } from "react";
 import type { Task } from "../types/task";
 import { Link } from "react-router-dom";
 export function PageHeader({
   title,
   children,
+  level = 1,
 }: {
   title: string;
   children?: ReactNode;
+  level?: 1 | 2;
 }) {
+  const Heading = level === 1 ? "h1" : "h2";
   return (
     <header className="page-header">
-      <h1>{title}</h1>
+      <Heading>{title}</Heading>
       {children}
     </header>
   );
 }
 export function Badge({ children }: { children: ReactNode }) {
-  return <span className="badge">{children}</span>;
+  return (
+    <span
+      className="badge"
+      data-tone={
+        typeof children === "string"
+          ? children.toLowerCase().replaceAll(" ", "-")
+          : undefined
+      }
+    >
+      {children}
+    </span>
+  );
 }
 export function EmptyState({
   title,
@@ -57,18 +72,33 @@ export function Field({
 }
 export function TaskCard({ task }: { task: Task }) {
   return (
-    <article className="task-card">
+    <article className="task-card" data-priority={task.priority.toLowerCase()}>
       <div className="task-meta">
         <Badge>{task.status}</Badge>
-        <span>{task.priority} priority</span>
+        <span className="priority">
+          <span className="priority-dot" />
+          {task.priority} priority
+        </span>
       </div>
       <h2>
         <Link to={`/tasks/${task.id}`}>{task.title}</Link>
       </h2>
       <p>{task.description}</p>
       <footer>
-        Due <time dateTime={task.dueDate}>{task.dueDate}</time>
-        <Link to={`/tasks/${task.id}/edit`}>Edit task</Link>
+        <span className="due">
+          <Icon name="calendar" />
+          <time dateTime={task.dueDate}>
+            {new Intl.DateTimeFormat("en-GB", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+              timeZone: "UTC",
+            }).format(new Date(task.dueDate))}
+          </time>
+        </span>
+        <Link to={`/tasks/${task.id}/edit`}>
+          Edit task <Icon name="arrow" />
+        </Link>
       </footer>
     </article>
   );

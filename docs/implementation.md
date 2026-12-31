@@ -20,10 +20,13 @@ Login accepts only the documented fake demo credentials. A random demo token is 
 Tasks reset to the supplied JSON on a full page reload. This behaviour is stated in the workspace and form. It keeps the required client-state CRUD implementation simple and avoids storing personal tasks on a shared computer.
 
 ## Accessibility and layout
-Semantic headers, navigation, main and articles; labelled fields; inline described errors; focus outlines; skip link; route focus; native keyboard controls. Delete confirmation is an inline alertdialog with an autofocus confirmation button and a cancel action. Layout switches at 800px and 540px. Browser tests check document width at 375px and 1280px. Automated accessibility checks supplement, rather than replace, keyboard and visual review.
+Semantic headers, navigation, main and articles; labelled fields; inline described errors; focus outlines; skip link; route focus; native keyboard controls. Delete confirmation is an inline alertdialog with an autofocus confirmation button and a cancel action. The graphite layout adapts at 1100px, 800px, 700px and 440px. Desktop navigation is a sidebar; mobile navigation is a fixed bottom bar with content padding and safe-area support. The original main-branch layout used 800px and 540px. Browser tests check document width at 375px and 1280px. Automated accessibility checks supplement, rather than replace, keyboard and visual review.
 
 ## Git stages
 Branches stage/01-project-setup through stage/08-testing-and-evidence record implementation areas and are merged with merge commits. Initial implementation commits were made during one working session; this is not evidence of development across several weeks. Review the actual history rather than claiming otherwise.
 
 ## Student review
 Read and understand every file before submission. The student must supply their own reflection and personal details if required by the university. Evidence should describe the actual implementation and must not claim student learning that has not been provided.
+
+## Final release
+The selected graphite design is the final main-branch application. The skip link focuses main without changing the hash route. Cancelling deletion restores focus to its trigger. A shared calendar validator rejects impossible dates in both forms and fetched records. Release browser checks cover filters, sorting, refresh behaviour and keyboard recovery.

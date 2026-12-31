@@ -1,3 +1,4 @@
+import { Icon } from "./components/Icon";
 import { useEffect } from "react";
 import {
   HashRouter,
@@ -31,28 +32,64 @@ function Layout() {
   }, [location.pathname]);
   if (!token) return <Navigate to="/login" replace />;
   return (
-    <>
-      <a className="skip" href="#main-content">
+    <div className="workspace">
+      <a
+        className="skip"
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("main-content")?.focus();
+        }}
+      >
         Skip to content
       </a>
       <header className="topbar">
         <NavLink className="brand" to="/">
-          Personal Task Manager
+          <span className="brand-mark">
+            <Icon name="tasks" />
+          </span>
+          <span>
+            Personal
+            <br />
+            Task Manager
+          </span>
         </NavLink>
+        <p className="nav-caption">Workspace</p>
         <nav aria-label="Main navigation">
           <NavLink to="/" end>
-            Overview
+            <Icon name="grid" /> Overview
           </NavLink>
-          <NavLink to="/tasks">Tasks</NavLink>
+          <NavLink to="/tasks" end>
+            <Icon name="tasks" /> Tasks
+          </NavLink>
+          <NavLink to="/tasks/new">
+            <Icon name="plus" /> New task
+          </NavLink>
           <button className="secondary" onClick={logout}>
-            Log out
+            <Icon name="logout" /> Log out
           </button>
         </nav>
+        <div className="sidebar-note">
+          <span className="demo-heading">
+            <span className="status-dot" /> Demo workspace
+          </span>
+          <p>Task changes are stored for this session and reset on refresh.</p>
+        </div>
+        <span className="sidebar-foot">Personal Task Manager</span>
       </header>
       <main id="main-content" tabIndex={-1}>
-        <p className="notice">
-          Demo workspace · Sample tasks · Changes reset on refresh
-        </p>
+        <div className="workspace-bar">
+          <span>
+            My workspace{" "}
+            <span className="breadcrumb">
+              / {location.pathname === "/" ? "Overview" : "Tasks"}
+            </span>
+          </span>
+          <span className="workspace-label">
+            <span className="status-dot" /> Demo workspace
+          </span>
+        </div>
+        <p className="notice">Sample tasks · Changes reset on refresh</p>
         {loading || (!loaded && !error) ? (
           <p role="status">Loading tasks…</p>
         ) : error ? (
@@ -68,7 +105,7 @@ function Layout() {
       <footer className="site-footer">
         Personal Task Manager · React & TypeScript coursework
       </footer>
-    </>
+    </div>
   );
 }
 export default function App() {

@@ -1,3 +1,4 @@
+import { isValidDate } from "../services/date";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import type { TaskInput, Priority, Status } from "../types/task";
@@ -12,11 +13,7 @@ export function validateTask(task: TaskInput) {
     errors.description = "Enter at least 10 characters.";
   if (task.description.length > 500)
     errors.description = "Use 500 characters or fewer.";
-  if (
-    !/^\d{4}-\d{2}-\d{2}$/.test(task.dueDate) ||
-    Number.isNaN(Date.parse(task.dueDate))
-  )
-    errors.dueDate = "Choose a valid due date.";
+  if (!isValidDate(task.dueDate)) errors.dueDate = "Choose a valid due date.";
   if (!["Low", "Medium", "High"].includes(task.priority))
     errors.priority = "Choose a priority.";
   if (!["Pending", "In progress", "Completed"].includes(task.status))

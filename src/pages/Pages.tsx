@@ -1,4 +1,6 @@
-import { useState } from "react";
+import type { CSSProperties } from "react";
+import { Icon } from "../components/Icon";
+import { useState, useRef } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../store/auth";
 import { useTasks } from "../store/tasks";
@@ -20,13 +22,32 @@ export function Login() {
   return (
     <main className="login">
       <section className="login-intro">
-        <span className="brand">Personal Task Manager</span>
+        <span className="brand">
+          <span className="brand-mark">
+            <Icon name="tasks" />
+          </span>
+          Personal Task Manager
+        </span>
         <h1>
-          A little structure.
+          Everything you need.
           <br />
-          More room to focus.
+          One clear workspace.
         </h1>
-        <p>Keep your tasks, priorities and next steps in one place.</p>
+        <p>Plan your work, set priorities and keep track of what gets done.</p>
+        <div className="login-art" aria-hidden="true">
+          <div className="art-orbit" />
+          <div className="art-card">
+            <Icon name="check" />
+            <span>Personal workspace</span>
+            <div className="art-lines" />
+          </div>
+          <div className="art-leaf">
+            <Icon name="check" />
+          </div>
+        </div>
+        <span className="login-foot">
+          Personal Task Manager · React & TypeScript
+        </span>
       </section>
       <form
         className="panel form"
@@ -79,6 +100,12 @@ export function Login() {
 }
 export function Dashboard() {
   const tasks = useTasks((s) => s.tasks);
+  const completed = tasks.filter((t) => t.status === "Completed").length;
+  const pending = tasks.filter((t) => t.status === "Pending").length;
+  const active = tasks.filter((t) => t.status === "In progress").length;
+  const percentage = tasks.length
+    ? Math.round((completed / tasks.length) * 100)
+    : 0;
   const upcoming = [...tasks]
     .filter((t) => t.status !== "Completed")
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
@@ -87,42 +114,116 @@ export function Dashboard() {
     <>
       <PageHeader title="Your overview">
         <Link className="button" to="/tasks/new">
-          Add task
+          <Icon name="plus" /> Add task
         </Link>
       </PageHeader>
-      <p className="lead">
-        Make space for what matters. Start with your next task.
+      <p className="page-description">
+        Your tasks, priorities and progress in one workspace.
       </p>
       <section className="stats" aria-label="Task totals">
         {[
-          ["All tasks", tasks.length],
-          ["Pending", tasks.filter((t) => t.status === "Pending").length],
-          [
-            "In progress",
-            tasks.filter((t) => t.status === "In progress").length,
-          ],
-          ["Completed", tasks.filter((t) => t.status === "Completed").length],
-        ].map(([label, count]) => (
-          <article key={label}>
-            <span>{label}</span>
-            <strong>{count}</strong>
+          {
+            label: "All tasks",
+            count: tasks.length,
+            icon: "tasks" as const,
+            note: "In your workspace",
+          },
+          {
+            label: "Pending",
+            count: pending,
+            icon: "calendar" as const,
+            note: "Waiting to be started",
+          },
+          {
+            label: "In progress",
+            count: active,
+            icon: "grid" as const,
+            note: "Currently being worked on",
+          },
+          {
+            label: "Completed",
+            count: completed,
+            icon: "check" as const,
+            note: "Marked as finished",
+          },
+        ].map((item) => (
+          <article key={item.label}>
+            <div className="stat-top">
+              <span>{item.label}</span>
+              <span className="stat-icon">
+                <Icon name={item.icon} />
+              </span>
+            </div>
+            <strong>{item.count}</strong>
+            <span className="stat-note">{item.note}</span>
           </article>
         ))}
       </section>
-      <PageHeader title="Next up">
-        <Link to="/tasks">View all tasks</Link>
-      </PageHeader>
-      {upcoming.length ? (
-        <div className="grid">
-          {upcoming.map((t) => (
-            <TaskCard key={t.id} task={t} />
-          ))}
-        </div>
-      ) : (
-        <EmptyState title="Nothing waiting">
-          <Link to="/tasks/new">Add a task</Link>
-        </EmptyState>
-      )}
+      <div className="dashboard-columns">
+        <section className="upcoming-section">
+          <PageHeader title="Next up" level={2}>
+            <Link to="/tasks">
+              View all tasks <Icon name="arrow" />
+            </Link>
+          </PageHeader>
+          <p className="section-description">
+            Unfinished tasks, ordered by due date.
+          </p>
+          {upcoming.length ? (
+            <div className="upcoming-list">
+              {upcoming.map((task) => (
+                <TaskCard key={task.id} task={task} />
+              ))}
+            </div>
+          ) : (
+            <EmptyState title="Nothing waiting">
+              <Link to="/tasks/new">Add a task</Link>
+            </EmptyState>
+          )}
+        </section>
+        <aside className="progress-panel panel">
+          <h2>Task progress</h2>
+          <p>Completion across your workspace</p>
+          <div className="progress-display">
+            <div
+              className="progress-ring"
+              style={{ "--progress": `${percentage}%` } as CSSProperties}
+            >
+              <div>
+                <strong>
+                  {percentage}
+                  <small>%</small>
+                </strong>
+                <span>Completed</span>
+              </div>
+            </div>
+          </div>
+          <div className="progress-caption">
+            <strong>
+              {completed} of {tasks.length} tasks
+            </strong>
+            <span>marked as completed</span>
+          </div>
+          <dl className="progress-legend">
+            {[
+              ["Pending", pending],
+              ["In progress", active],
+              ["Completed", completed],
+            ].map(([label, count]) => (
+              <div key={label}>
+                <dt>
+                  <span className="legend-dot" data-status={label} />
+                  {label}
+                </dt>
+                <dd>{count}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link className="progress-link" to="/tasks">
+            Manage tasks <Icon name="arrow" />
+          </Link>
+        </aside>
+      </div>
     </>
   );
 }
@@ -148,7 +249,7 @@ export function TaskList() {
     <>
       <PageHeader title="All tasks">
         <Link className="button" to="/tasks/new">
-          Add task
+          <Icon name="plus" /> Add task
         </Link>
       </PageHeader>
       <div className="filters panel">
@@ -219,19 +320,37 @@ export function TaskEditor({ edit = false }: { edit?: boolean }) {
   return (
     <>
       <PageHeader title={edit ? "Edit task" : "Add task"} />
-      <TaskForm
-        key={id ?? "new"}
-        initial={edit ? task : undefined}
-        onSave={(input) => {
-          if (edit && id) {
-            store.update(id, input);
-            navigate(`/tasks/${id}`);
-          } else {
-            const newId = store.add(input);
-            navigate(`/tasks/${newId}`);
-          }
-        }}
-      />
+      <div className="editor-layout">
+        <TaskForm
+          key={id ?? "new"}
+          initial={edit ? task : undefined}
+          onSave={(input) => {
+            if (edit && id) {
+              store.update(id, input);
+              navigate(`/tasks/${id}`);
+            } else {
+              const newId = store.add(input);
+              navigate(`/tasks/${newId}`);
+            }
+          }}
+        />
+        <aside className="editor-aside">
+          <span className="aside-icon">
+            <Icon name="tasks" />
+          </span>
+          <h2>Task details</h2>
+          <p>
+            A clear title helps you find the task later. Add the details you
+            need, choose a date, and set a priority.
+          </p>
+          <div className="aside-tip">
+            <Icon name="check" />
+            <span>
+              You can edit the details or mark the task completed at any time.
+            </span>
+          </div>
+        </aside>
+      </div>
     </>
   );
 }
@@ -241,6 +360,7 @@ export function TaskDetails() {
   const task = tasks.find((t) => t.id === id);
   const navigate = useNavigate();
   const [confirm, setConfirm] = useState(false);
+  const deleteButton = useRef<HTMLButtonElement>(null);
   const [error, setError] = useState("");
   if (!task) return <Missing />;
   return (
@@ -274,7 +394,11 @@ export function TaskDetails() {
               Mark completed
             </button>
           )}
-          <button className="secondary" onClick={() => setConfirm(true)}>
+          <button
+            ref={deleteButton}
+            className="secondary"
+            onClick={() => setConfirm(true)}
+          >
             Delete task
           </button>
         </div>
@@ -302,7 +426,13 @@ export function TaskDetails() {
               >
                 Confirm delete
               </button>
-              <button className="secondary" onClick={() => setConfirm(false)}>
+              <button
+                className="secondary"
+                onClick={() => {
+                  setConfirm(false);
+                  deleteButton.current?.focus();
+                }}
+              >
                 Keep task
               </button>
             </div>

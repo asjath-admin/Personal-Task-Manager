@@ -112,3 +112,21 @@ it("creates a demo token and clears it on logout", () => {
   useAuth.getState().logout();
   expect(useAuth.getState().token).toBeNull();
 });
+
+it("rejects impossible calendar dates", () => {
+  expect(validateTask({ ...task, dueDate: "2027-02-30" }).dueDate).toBeTruthy();
+  expect(validateTask({ ...task, dueDate: "2027-02-29" }).dueDate).toBeTruthy();
+  expect(validateTask({ ...task, dueDate: "2028-02-29" })).toEqual({});
+});
+it("rejects server records with invalid dates", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi
+      .fn()
+      .mockResolvedValue({
+        ok: true,
+        json: async () => [{ ...task, dueDate: "invalid" }],
+      }),
+  );
+  await expect(fetchTasks()).rejects.toThrow("invalid");
+});

@@ -5,7 +5,7 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: "http://127.0.0.1:5173/Personal-Task-Manager/",
-    channel: "chrome",
+    channel: process.env.CI ? undefined : "chrome",
     headless: true,
   },
   webServer: {
