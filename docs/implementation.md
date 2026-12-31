@@ -20,7 +20,7 @@ Login accepts only the documented fake demo credentials. A random demo token is 
 Tasks reset to the supplied JSON on a full page reload. This behaviour is stated in the workspace and form. It keeps the required client-state CRUD implementation simple and avoids storing personal tasks on a shared computer.
 
 ## Accessibility and layout
-Semantic headers, navigation, main and articles; labelled fields; inline described errors; focus outlines; skip link; route focus; native keyboard controls. Delete confirmation is an inline alertdialog with an autofocus confirmation button and a cancel action. Layout switches at 800px and 540px. Browser tests check document width at 375px and 1280px. Automated accessibility checks supplement, rather than replace, keyboard and visual review.
+Semantic headers, navigation, main and articles; labelled fields; inline described errors; focus outlines; skip link; route focus; native keyboard controls. Delete confirmation is an inline alertdialog with an autofocus confirmation button and a cancel action. The redesign layout switches at 1100px, 760px and 480px. The original main-branch layout used 800px and 540px. Browser tests check document width at 375px and 1280px. Automated accessibility checks supplement, rather than replace, keyboard and visual review.
 
 ## Git stages
 Branches stage/01-project-setup through stage/08-testing-and-evidence record implementation areas and are merged with merge commits. Initial implementation commits were made during one working session; this is not evidence of development across several weeks. Review the actual history rather than claiming otherwise.

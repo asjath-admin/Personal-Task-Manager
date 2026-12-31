@@ -1,8 +1,15 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs";
+const evidenceRoot = process.env.EVIDENCE_DIR ?? "evidence";
+fs.mkdirSync(`${evidenceRoot}/screenshots`, { recursive: true });
+fs.mkdirSync(`${evidenceRoot}/reports`, { recursive: true });
 const shot = async (page, name) =>
-  page.screenshot({ path: `evidence/screenshots/${name}.png`, fullPage: true });
+  page.screenshot({
+    path: `${evidenceRoot}/screenshots/${name}.png`,
+    fullPage: true,
+    animations: "disabled",
+  });
 async function login(page) {
   await page.goto("./#/login");
   await page.getByLabel("Email", { exact: true }).fill("student@example.com");
@@ -49,7 +56,7 @@ test("login, protected routes, keyboard and responsive pages", async ({
     ).toBe(true);
     const result = await new AxeBuilder({ page }).analyze();
     fs.writeFileSync(
-      `evidence/reports/axe-tasks-${width}.json`,
+      `${evidenceRoot}/reports/axe-tasks-${width}.json`,
       JSON.stringify(result, null, 2),
     );
     expect(result.violations).toEqual([]);
