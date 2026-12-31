@@ -1,0 +1,36 @@
+*   b82fc87 Merge tested task manager
+|\  
+| * c63c031 Check browser workflows and tidy component code
+| * 7db86df Add component tests and Pages workflow
+|/  
+*   2e573c1 Merge routing and layout
+|\  
+| * d1eb093 Connect protected routes and responsive layout
+|/  
+*   dbbd338 Merge task pages
+|\  
+| * 1111a20 Add dashboard and task management pages
+|/  
+*   44cb8e9 Merge task form
+|\  
+| * 92e9c4b Add task form with field validation
+|/  
+*   7630fc0 Merge shared task components
+|\  
+| * 9e6ac72 Add shared task cards and page components
+|/  
+*   3d8bcd1 Merge task data setup
+|\  
+| * aaca57c Load sample tasks and manage task state
+|/  
+*   95a6d08 Merge login session setup
+|\  
+| * b77c134 Add demo login session store
+|/  
+*   f3ea7b3 Merge project setup
+|\  
+| * 51f1fc6 Set up React and TypeScript project
+|/  
+* cd07aad test
+* b49508d test
+* c2a3f8d Initial commit

@@ -1,0 +1,13 @@
+
+> personal-task-manager@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/c/Users/ROG ZEPHYRUS/Personal-Task-Manager
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  22:53:48
+   Duration  9.92s (environment 76%, setup 11%, tests 6%, transform 4%, import 3%)
+
