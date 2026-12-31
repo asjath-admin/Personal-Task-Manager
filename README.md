@@ -116,7 +116,7 @@ Task validation covers title length (3-80 characters), description length (10-50
 
 ## Testing and evidence
 
-The release checks include **15 passing unit/component tests and 7 passing browser workflows**, plus a successful strict TypeScript/production build. Browser cases include:
+The release checks include **15 passing unit/component tests and 7 passing browser workflows**, plus a successful strict TypeScript/production build. All seven browser workflows also passed against the public GitHub Pages site. Browser cases include:
 
 - Valid and invalid login, protected routes and logout.
 - Create, edit, complete, cancel deletion and delete.
@@ -152,7 +152,7 @@ One technical issue encountered during implementation was dependency compatibili
 
 Testing provides evidence beyond screenshots. Unit and component checks exercise validation, fetching, mutations and authentication state. Browser workflows check real navigation, task operations, responsive layouts and request retries. Accessibility automation adds useful feedback, although a high score cannot replace manual keyboard testing or careful review of error messages.
 
-With more time, useful improvements would include task persistence, more comprehensive date validation, additional keyboard checks around deletion and wider browser coverage. Persistence would also need a clear reset option for a shared computer.
+With more time, useful improvements would include task persistence, additional due-date scheduling options, additional keyboard checks around deletion and wider browser coverage. Persistence would also need a clear reset option for a shared computer.
 
 Authentication deliberately remains a simulation. Session storage keeps the demo token within a tab session, but JavaScript can read or change it and XSS could expose it. A real application would require server-side authentication and authorisation. ChatGPT/Codex generated most of this implementation, documentation and testing setup. This technical reflection is AI-assisted and should be reviewed and personalised by the student before submission.
 
@@ -168,6 +168,6 @@ Run `npm run package:submission` after committing the final source. The package 
 
 ## Evidence tooling
 
-`node scripts/capture-mobile.mjs`, `node scripts/capture-evidence.mjs` and `python scripts/build-evidence.py` regenerate supporting screenshots and the PDF. Python tooling requires reportlab and PyMuPDF. The browser scripts require a running app; APP_URL can override its address.
+`node scripts/capture-mobile.mjs`, `node scripts/capture-evidence.mjs` and `python scripts/build-evidence.py` regenerate supporting screenshots and the PDF. Python tooling requires reportlab and PyMuPDF. The browser scripts require a running app; APP_URL can override its address. Set APP_URL to the public deployment URL to run the full browser suite against the hosted app.
 
 For optional Lighthouse recapture, install Lighthouse and puppeteer-core in a separate tools directory, set `LIGHTHOUSE_TOOLS_DIR` to it, then run `node scripts/lighthouse.mjs`. This keeps evidence-only dependencies out of the application lockfile. The saved reports identify the actual capture mode and viewport.

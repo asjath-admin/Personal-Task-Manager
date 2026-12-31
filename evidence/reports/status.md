@@ -1,11 +1,20 @@
-# Evidence status
+# Final evidence status
 
-Verified locally: 13 unit/component tests, 3 browser workflows, production build, mobile and desktop layouts, CRUD, route protection, error retry, and automated accessibility.
+The current screenshots, reports and evidence PDF describe the final white-and-graphite application. Earlier design captures were removed from the final tree; their branches and commits preserve the history.
 
-Lighthouse mobile accessibility snapshots scored 100 on Home and Tasks. These are genuine automated Lighthouse user-flow reports, not screenshots of Chrome DevTools. The brief specifically requests DevTools Mobile screenshots; capture those manually before final submission if the marker requires that exact interface. The underlying reports and screenshots are included.
+## Verified
+- 15 unit/component tests and 7 browser workflows passed.
+- Strict TypeScript and production build passed.
+- Dependency audit reported zero vulnerabilities.
+- Mobile (375px) and desktop (1280px) layouts were checked.
+- CRUD, login/logout, route protection, filters, sorting, error retry, refresh/reset behaviour and keyboard recovery were checked.
+- Axe found no violations on the tested key screens.
+- Fresh Lighthouse Mobile accessibility snapshots scored 100 on Home and Tasks.
+- All seven browser workflows passed again against the public GitHub Pages site. Deployment and live verification are recorded in deployment.md, live-browser-tests.txt and github-runs.json.
 
-Student name and number omitted by request. The final PDF uses a neutral filename; rename it StudentNumber_Evidence.pdf before submission. A 321-word AI-assisted technical reflection draft is included in the README and PDF. Review and personalise it before submission.
+## Student-specific requirements
+Student name and number remain omitted at the user's request. Add the required cover details and rename Coursework_Evidence.pdf to StudentNumber_Evidence.pdf before university submission. A 321-word AI-assisted technical reflection draft is included; review and personalise it to describe your own experience. AI assistance is declared.
 
-The repository has genuine stage branches and merge commits made in this session. Ten commits alone should not be represented as a multi-week history. Source screenshots are captures of actual files, and test-output screenshots show actual saved output.
+The Lighthouse captures are genuine automated Mobile user-flow accessibility reports. They are not screenshots of Chrome DevTools. The brief specifically names DevTools Mobile screenshots, so those exact UI captures remain a student check if required by the marker.
 
-The Lighthouse capture tool was installed temporarily. To rerun scripts/lighthouse.mjs, install Lighthouse locally without saving it to the coursework dependencies, then rerun the script. The normal application and tests do not require Lighthouse. Its HTML and JSON reports are retained.
+The repository contains real stage branches and merge commits produced in the recorded sessions. It does not claim development spread across several weeks. No Blackboard upload is performed.
