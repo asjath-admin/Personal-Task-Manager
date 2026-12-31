@@ -5,7 +5,7 @@ test("redesign screens stay accessible on mobile and desktop", async ({
   page,
 }) => {
   test.setTimeout(120000);
-  const root = process.env.EVIDENCE_DIR ?? "evidence/redesign";
+  const root = process.env.EVIDENCE_DIR ?? "evidence/graphite";
   fs.mkdirSync(`${root}/reports`, { recursive: true });
   fs.mkdirSync(`${root}/screenshots`, { recursive: true });
   await page.goto("./#/login");
@@ -28,7 +28,7 @@ test("redesign screens stay accessible on mobile and desktop", async ({
       await page.screenshot({
         path: `${root}/screenshots/${name}-${width}.png`,
         fullPage: true,
-    animations: "disabled",
+        animations: "disabled",
       });
       expect(
         await page.evaluate(

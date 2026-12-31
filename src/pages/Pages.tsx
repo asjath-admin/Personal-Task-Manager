@@ -42,7 +42,7 @@ export function Login() {
             <div className="art-lines" />
           </div>
           <div className="art-leaf">
-            <Icon name="tasks" />
+            <Icon name="check" />
           </div>
         </div>
         <span className="login-foot">

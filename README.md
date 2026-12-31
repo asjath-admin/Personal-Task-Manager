@@ -31,9 +31,9 @@ Tasks are sample data and changes reset when the page is refreshed. Authenticati
 `public/data/tasks.json` holds 12 sample records. Each has id, title, description, dueDate, priority and status. The service fetches it using the Vite base URL and checks HTTP status and data shape. Zustand holds tasks and authentication; local state holds forms and filters. See [implementation notes](docs/implementation.md) for component reuse, routes and security decisions.
 
 ## Screenshots
-![Dashboard](evidence/redesign/screenshots/overview-1280.png)
-![Mobile overview](evidence/redesign/screenshots/overview-375.png)
-![Task form](evidence/redesign/screenshots/add-1280.png)
+![Dashboard](evidence/graphite/screenshots/overview-1280.png)
+![Mobile overview](evidence/graphite/screenshots/overview-375.png)
+![Task form](evidence/graphite/screenshots/add-1280.png)
 
 ## Deployment
 Repository: https://github.com/asjath-admin/Personal-Task-Manager
@@ -70,7 +70,12 @@ This app has no backend or real accounts. A random demo token in sessionStorage 
 ## Submission package
 The generated submission.txt contains the final source commit hash and is intentionally outside version control to avoid a self-referential hash. The ZIP and unpacked submission folder are under output/submission/. Student details and the university evidence filename must be supplied before uploading.
 
-## Workspace redesign branch
-`feature/workspace-redesign` contains the new moss-and-sand workspace design. It remains separate from main. The design adds sidebar navigation, a completion ring calculated from actual task counts, status badges, improved task cards and form layouts, and reduced-motion support. Google Fonts supplies DM Sans and Libre Caslon Text; local fallback fonts keep the application usable offline. No task or authentication rules were changed.
+## Graphite design branch
 
-New screenshots and validation reports are under `evidence/redesign/`. The original evidence and submission ZIP describe the original main-branch version and are preserved. Run browser checks with PowerShell: `$env:EVIDENCE_DIR='evidence/redesign'; npm run test:e2e`.
+Current design: `feature/graphite-workspace`. This is the white-and-graphite direction selected by the user. It has a dark desktop sidebar, grouped task totals, a compact task list, a dimensional progress ring, neutral raised controls, and mobile bottom navigation. It uses system fonts and needs no external font requests. The appearance is deliberately light with graphite accents.
+
+The earlier designs remain saved on `feature/workspace-redesign` and `feature/professional-workspace`. Main and its deployment remain the original coursework version. This branch is not merged.
+
+New screenshots, test output and accessibility reports are in `evidence/graphite/`. Browser tests default to that folder so the original evidence is preserved. The existing coursework ZIP and full evidence PDF describe the original version; rebuild the submission package after choosing and merging a final design.
+
+The user-provided apple-design skill was applied from the bus-booking .design-rules folder. See docs/graphite-design-review.md for the review and changes.

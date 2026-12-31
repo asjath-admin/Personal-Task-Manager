@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs";
-const evidenceRoot = process.env.EVIDENCE_DIR ?? "evidence";
+const evidenceRoot = process.env.EVIDENCE_DIR ?? "evidence/graphite";
 fs.mkdirSync(`${evidenceRoot}/screenshots`, { recursive: true });
 fs.mkdirSync(`${evidenceRoot}/reports`, { recursive: true });
 const shot = async (page, name) =>
