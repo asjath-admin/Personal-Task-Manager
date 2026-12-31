@@ -6,7 +6,7 @@ A simple React and TypeScript coursework app with demo login and in-memory task 
 Use Node.js 22 (22.13 or newer) and npm. Run `npm ci`, then `npm run dev`. Open the local URL printed by Vite.
 
 ## Demo login
-Email: `student@example.com` Ã‚Â· Password: `demo123`.
+Email: `student@example.com` · Password: `demo123`.
 These are public fake credentials. Do not enter a real password.
 
 ## Features
@@ -46,7 +46,20 @@ The workflow runs tests and builds before deployment. HashRouter handles sub-rou
 Screenshots: `evidence/screenshots/`. Reports: `evidence/reports/`. Evidence source and PDF: `evidence/`. Student details are omitted at the user's request. Read the evidence status report for any outstanding manual requirements.
 
 ## Reflection
-Student-authored reflection pending. Complete [the reflection template](docs/reflection-template.md) with 250Ã¢â‚¬â€œ400 words about your actual experience, then include it here and in the evidence PDF. No fabricated personal reflection is supplied.
+
+AI-assisted technical draft: review and personalise before submission.
+
+The Personal Task Manager was built to demonstrate the main parts of a client-side application in a familiar domain. A task has a title, description, due date, priority and status, so the same records support forms, filtering, detail views and useful dashboard counts. Keeping the scope small makes the behaviour easier to check and explain.
+
+Separating shared task data from temporary interface state was an important design decision. Zustand holds the task collection and authentication state, while search terms, form fields and confirmation visibility remain local. The service layer handles the JSON request and validates its response. This keeps network concerns separate from the page components and gives loading and failure states a clear place in the design.
+
+One technical issue encountered during implementation was dependency compatibility. The first testing-library installation did not match the selected Vitest version. The dependencies were aligned, tests were rerun, and the final recorded audit reported no vulnerabilities. Another practical concern was static hosting. Hash-based routing and the repository base path allow direct task links and refreshes to work on GitHub Pages.
+
+Testing provides evidence beyond screenshots. Unit and component checks exercise validation, fetching, mutations and authentication state. Browser workflows check real navigation, task operations, responsive layouts and request retries. Accessibility automation adds useful feedback, although a high score cannot replace manual keyboard testing or careful review of error messages.
+
+With more time, useful improvements would include task persistence, more comprehensive date validation, additional keyboard checks around deletion and wider browser coverage. Persistence would also need a clear reset option for a shared computer.
+
+Authentication deliberately remains a simulation. Session storage keeps the demo token within a tab session, but JavaScript can read or change it and XSS could expose it. A real application would require server-side authentication and authorisation. ChatGPT/Codex generated most of this implementation, documentation and testing setup. This technical reflection is AI-assisted and should be reviewed and personalised by the student before submission.
 
 ## AI declaration
 ChatGPT/Codex was used to plan, generate, review and test the application, write documentation and collect automated evidence. Most implementation code and initial documentation were generated with AI assistance. The student must review, understand and be able to explain the submitted work. This declaration should be updated to describe any later independent changes.
