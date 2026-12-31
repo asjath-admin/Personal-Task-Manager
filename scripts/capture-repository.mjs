@@ -1,0 +1,3 @@
+import {chromium} from '@playwright/test';
+const browser=await chromium.launch({channel:'chrome'});const page=await browser.newPage({viewport:{width:1280,height:960}});
+try {for(const [name,path] of [['github-repository',''],['github-commits','/commits/main/'],['github-gitignore','/blob/main/.gitignore']]){await page.goto(`https://github.com/asjath-admin/Personal-Task-Manager${path}`,{waitUntil:'domcontentloaded'});await page.locator('body').waitFor();await page.waitForLoadState('networkidle',{timeout:15000}).catch(()=>{});await page.waitForTimeout(2000);await page.screenshot({path:`evidence/screenshots/${name}.png`,animations:'disabled'});console.log(name,await page.title());}}finally{await browser.close();}

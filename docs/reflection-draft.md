@@ -8,6 +8,6 @@ One technical issue encountered during implementation was dependency compatibili
 
 Testing provides evidence beyond screenshots. Unit and component checks exercise validation, fetching, mutations and authentication state. Browser workflows check real navigation, task operations, responsive layouts and request retries. Accessibility automation adds useful feedback, although a high score cannot replace manual keyboard testing or careful review of error messages.
 
-With more time, useful improvements would include task persistence, more comprehensive date validation, additional keyboard checks around deletion and wider browser coverage. Persistence would also need a clear reset option for a shared computer.
+With more time, useful improvements would include task persistence, additional due-date scheduling options, additional keyboard checks around deletion and wider browser coverage. Persistence would also need a clear reset option for a shared computer.
 
 Authentication deliberately remains a simulation. Session storage keeps the demo token within a tab session, but JavaScript can read or change it and XSS could expose it. A real application would require server-side authentication and authorisation. ChatGPT/Codex generated most of this implementation, documentation and testing setup. This technical reflection is AI-assisted and should be reviewed and personalised by the student before submission.

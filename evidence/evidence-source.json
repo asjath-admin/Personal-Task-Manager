@@ -8,14 +8,14 @@
         "Actual project file listing."
       ],
       [
-        "dashboard-1280",
-        "Desktop overview with counts calculated from the sample tasks."
+        "overview-1280",
+        "Final graphite overview with task totals and completion data."
       ]
     ]
   ],
   [
     "2. Components and composition",
-    "Six reusable components are implemented: PageHeader, TaskCard, Badge, EmptyState, Field and TaskForm. TaskCard appears on the overview and task list. Field is reused on login, filters and forms. Add and edit share TaskForm. Props and records are typed; no application any types are used.",
+    "Six shared UI components are implemented: PageHeader, TaskCard, Badge, EmptyState, Field and TaskForm. A seventh reusable component, Icon, provides consistent SVG controls. TaskCard appears on the overview and task list. Field is reused on login, filters and forms. Add and edit share TaskForm. Props and records are typed; no application any types are used.",
     [
       [
         "component-code",
@@ -71,7 +71,7 @@
   ],
   [
     "6. Forms and validation",
-    "Controlled inputs validate title length (3-80), description length (10-500), date presence and validity, and allowed priority and status. Field errors appear after blur and are linked using aria-describedby. Invalid forms disable Save task; submission also validates. Historical due dates are allowed for overdue tasks.",
+    "Controlled inputs validate title length (3-80), description length (10-500), real calendar dates, including leap-year checks, and allowed priority and status. Field errors appear after blur and are linked using aria-describedby. Invalid forms disable Save task; submission also validates. Historical due dates are allowed for overdue tasks.",
     [
       [
         "06-validation",
@@ -109,7 +109,7 @@
   ],
   [
     "9. Responsive design",
-    "CSS uses grid and breakpoints at 800px and 540px. Browser checks cover 375px and 1280px layouts and assert no horizontal document overflow on the task list. Navigation wraps into a separate row and task cards become a single column on mobile.",
+    "The final white-and-graphite design uses system fonts and grid layouts with breakpoints at 1100px, 800px, 700px and 440px. At 375px the sidebar becomes bottom navigation with safe-area support; at 1280px a desktop sidebar and separate progress panel are shown. Browser checks assert no horizontal overflow on the main screens.",
     [
       [
         "dashboard-375-viewport",
@@ -127,7 +127,7 @@
   ],
   [
     "10. Accessibility",
-    "Semantic layout, associated labels, native controls, focus outlines, a skip link, route focus, described errors and keyboard actions are included. Automated axe checks found no violations on the task list at both tested widths. Lighthouse mobile accessibility snapshots scored 100 for Home and Tasks. These are automated user-flow reports; capture Chrome DevTools Mobile screenshots separately if the exact requested interface is required.",
+    "Semantic layout, associated labels, native controls, focus outlines, a skip link, route focus, described errors and keyboard actions are included. Automated axe checks found no violations on Login and the tested Overview, Add, Details and Task List screens at mobile and desktop widths. The skip link does not alter the route; cancelling delete restores focus. Lighthouse mobile accessibility snapshots scored 100 for Home and Tasks. These are automated user-flow reports; capture Chrome DevTools Mobile screenshots separately if the exact requested interface is required.",
     [
       [
         "04-keyboard-focus",
@@ -145,7 +145,7 @@
   ],
   [
     "11. Testing",
-    "Vitest with React Testing Library runs 13 meaningful unit/component tests covering validation, prefilled forms, task cards, fetch success/failure/malformed data, task mutations, retry and token lifecycle. Three Playwright workflows cover protected login, responsive layouts, CRUD and request failure/retry. The production build runs a strict TypeScript check. Raw output is retained in evidence/reports.",
+    "Vitest with React Testing Library runs 15 meaningful unit/component tests covering validation, prefilled forms, task cards, fetch success/failure/malformed data, task mutations, retry and token lifecycle. Seven Playwright workflows cover protected login, responsive layouts, CRUD, request failure/retry, search, combined filters, sorting, refresh/reset behaviour, unknown IDs and keyboard focus recovery. The same seven browser workflows also passed against the public GitHub Pages application. The production build runs a strict TypeScript check. Raw output is retained in evidence/reports.",
     [
       [
         "test-code",
@@ -163,21 +163,25 @@
   ],
   [
     "12. GitHub repository and commit history",
-    "Repository: https://github.com/asjath-admin/Personal-Task-Manager. Eight stage branches separate implementation areas and are merged with explicit merge commits. Commit history is real and was produced in this working session; it is not a claim of work over several weeks. Gitignore excludes dependencies, build output and local secrets. Git history and file listing are retained in reports.",
+    "Repository: https://github.com/asjath-admin/Personal-Task-Manager. Eight stage branches separate implementation areas. The selected graphite design and final release branch are merged into main with explicit merge commits. Earlier visual experiments remain available in Git history; their captures are removed from the final evidence folder. Commit history is real and was produced in this working session; it is not a claim of work over several weeks. Gitignore excludes dependencies, build output and local secrets. Git history and file listing are retained in reports.",
     [
       [
-        "git-history",
-        "Actual branch and commit history."
+        "github-repository",
+        "Public GitHub repository for the final application."
       ],
       [
-        "gitignore",
-        "Actual gitignore configuration."
+        "github-commits",
+        "Actual GitHub commit history."
+      ],
+      [
+        "github-gitignore",
+        "GitHub view of the committed gitignore file."
       ]
     ]
   ],
   [
     "13. GitHub Pages deployment",
-    "The repository base path is /Personal-Task-Manager/ and routes use hashes. GitHub Actions runs npm ci, npm test and npm run build, then deploys the dist artifact to Pages. GitHub Pages has been enabled for workflow deployment. See evidence/reports/deployment.md for the live verification result and exact run status; configuration alone does not prove deployment success.",
+    "The repository base path is /Personal-Task-Manager/ and routes use hashes. GitHub Actions runs npm ci, npm test and npm run build, runs the seven browser workflows in Chromium and then deploys the dist artifact to Pages. Browser reports are retained as workflow artifacts. GitHub Pages has been enabled for workflow deployment. See evidence/reports/deployment.md for the live verification result and exact run status; configuration alone does not prove deployment success.",
     [
       [
         "live-dashboard",
@@ -189,7 +193,11 @@
       ],
       [
         "pages-settings",
-        "GitHub Pages configuration, when available."
+        "Authenticated GitHub Pages API configuration."
+      ],
+      [
+        "live-browser-output",
+        "Seven browser workflows passing against the public deployment."
       ]
     ]
   ],
