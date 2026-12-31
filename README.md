@@ -41,7 +41,7 @@ These are public fake credentials. Do not enter a real password. Stop the develo
 ## Screenshots
 
 ![Final dashboard at 1280px](evidence/screenshots/overview-1280.png)
-![Final login](evidence/screenshots/01-login-desktop.png)
+![Final login](evidence/screenshots/login-graphite-final.png)
 ![Final task form](evidence/screenshots/add-1280.png)
 
 Mobile captures and the full set of task operations are in [evidence/screenshots](evidence/screenshots).
@@ -171,3 +171,7 @@ Run `npm run package:submission` after committing the final source. The package 
 `node scripts/capture-mobile.mjs`, `node scripts/capture-evidence.mjs` and `python scripts/build-evidence.py` regenerate supporting screenshots and the PDF. Python tooling requires reportlab and PyMuPDF. The browser scripts require a running app; APP_URL can override its address. Set APP_URL to the public deployment URL to run the full browser suite against the hosted app.
 
 For optional Lighthouse recapture, install Lighthouse and puppeteer-core in a separate tools directory, set `LIGHTHOUSE_TOOLS_DIR` to it, then run `node scripts/lighthouse.mjs`. This keeps evidence-only dependencies out of the application lockfile. The saved reports identify the actual capture mode and viewport.
+
+## Handover
+
+See [the handover guide](docs/HANDOVER.md) for files to share, demo credentials, setup commands, project limitations and the remaining university-submission checks. The repository is already in the recipient's GitHub account, so no repository ownership transfer is needed.
