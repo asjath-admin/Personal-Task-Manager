@@ -12,10 +12,10 @@ The user selected white and graphite, minimal colour, a sharp layout and subtle 
 - Motion: no decorative entrance animations. Interaction transitions are brief and reduced-motion preferences disable them. Principle: Design Guideline - Motion > Best practices.
 
 ## Verification
-13 unit/component tests and the production build are checked for this branch. Four browser workflows cover CRUD, authentication, error retry, responsiveness and accessibility. Axe checks cover login, overview, add, details and task list at 375px and 1280px. The raw results and screenshots are in evidence/graphite/.
+15 unit/component tests and the production build are checked for this branch. Seven browser workflows cover CRUD, authentication, error retry, responsiveness and accessibility. Axe checks cover login, overview, add, details and task list at 375px and 1280px. The raw results and screenshots are in evidence/graphite/.
 
 ## Source guidance
 The user supplied C:/Users/ROG ZEPHYRUS/Desktop/Dev-Team/bus-booking/.design-rules/SKILL.md. The lookup and accessibility, color, typography, layout, materials, motion and entering-data references were read and applied. This report adapts those principles to a React web SPA; it does not claim native Apple compliance.
 
 ## Scope
-The selected appearance is white and graphite; there is no appearance toggle. Task data, validation, authentication and persistence behaviour are unchanged. The original coursework PDF and ZIP remain baseline artifacts, not evidence of this branch.
+The selected appearance is white and graphite; there is no appearance toggle. Task data, validation, authentication and persistence behaviour are unchanged. The coursework PDF, screenshots and ZIP are regenerated for the final graphite release.

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { Icon } from "../components/Icon";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../store/auth";
 import { useTasks } from "../store/tasks";
@@ -338,11 +338,7 @@ export function TaskEditor({ edit = false }: { edit?: boolean }) {
           <span className="aside-icon">
             <Icon name="tasks" />
           </span>
-          <h2>
-            Task details
-            <br />
-            <em>A clear next step.</em>
-          </h2>
+          <h2>Task details</h2>
           <p>
             A clear title helps you find the task later. Add the details you
             need, choose a date, and set a priority.
@@ -364,6 +360,7 @@ export function TaskDetails() {
   const task = tasks.find((t) => t.id === id);
   const navigate = useNavigate();
   const [confirm, setConfirm] = useState(false);
+  const deleteButton = useRef<HTMLButtonElement>(null);
   const [error, setError] = useState("");
   if (!task) return <Missing />;
   return (
@@ -397,7 +394,11 @@ export function TaskDetails() {
               Mark completed
             </button>
           )}
-          <button className="secondary" onClick={() => setConfirm(true)}>
+          <button
+            ref={deleteButton}
+            className="secondary"
+            onClick={() => setConfirm(true)}
+          >
             Delete task
           </button>
         </div>
@@ -425,7 +426,13 @@ export function TaskDetails() {
               >
                 Confirm delete
               </button>
-              <button className="secondary" onClick={() => setConfirm(false)}>
+              <button
+                className="secondary"
+                onClick={() => {
+                  setConfirm(false);
+                  deleteButton.current?.focus();
+                }}
+              >
                 Keep task
               </button>
             </div>

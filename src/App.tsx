@@ -33,7 +33,14 @@ function Layout() {
   if (!token) return <Navigate to="/login" replace />;
   return (
     <div className="workspace">
-      <a className="skip" href="#main-content">
+      <a
+        className="skip"
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("main-content")?.focus();
+        }}
+      >
         Skip to content
       </a>
       <header className="topbar">

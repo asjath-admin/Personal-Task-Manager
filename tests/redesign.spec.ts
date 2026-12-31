@@ -1,11 +1,11 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs";
-test("redesign screens stay accessible on mobile and desktop", async ({
+test("workspace screens stay accessible on mobile and desktop", async ({
   page,
 }) => {
   test.setTimeout(120000);
-  const root = process.env.EVIDENCE_DIR ?? "evidence/graphite";
+  const root = process.env.EVIDENCE_DIR ?? "evidence";
   fs.mkdirSync(`${root}/reports`, { recursive: true });
   fs.mkdirSync(`${root}/screenshots`, { recursive: true });
   await page.goto("./#/login");

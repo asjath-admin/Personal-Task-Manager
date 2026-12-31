@@ -1,15 +1,15 @@
 {
   "name": "personal-task-manager",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "A React and TypeScript personal task manager with simulated authentication and client-side CRUD",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "package:submission": "python scripts/package-submission.py"
   },
   "repository": {
     "type": "git",
@@ -21,7 +21,7 @@
   "bugs": {
     "url": "https://github.com/asjath-admin/Personal-Task-Manager/issues"
   },
-  "homepage": "https://github.com/asjath-admin/Personal-Task-Manager#readme",
+  "homepage": "https://asjath-admin.github.io/Personal-Task-Manager/",
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

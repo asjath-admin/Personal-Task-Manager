@@ -27,3 +27,6 @@ Branches stage/01-project-setup through stage/08-testing-and-evidence record imp
 
 ## Student review
 Read and understand every file before submission. The student must supply their own reflection and personal details if required by the university. Evidence should describe the actual implementation and must not claim student learning that has not been provided.
+
+## Final release
+The selected graphite design is the final main-branch application. The skip link focuses main without changing the hash route. Cancelling deletion restores focus to its trigger. A shared calendar validator rejects impossible dates in both forms and fetched records. Release browser checks cover filters, sorting, refresh behaviour and keyboard recovery.
