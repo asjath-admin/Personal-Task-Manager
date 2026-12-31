@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 tests\workflows.spec.ts:15:1 › login, protected routes, keyboard and responsive pages (6.9s)
+  ok 2 tests\workflows.spec.ts:62:1 › create, edit, complete, cancel deletion and delete (3.2s)
+  ok 3 tests\workflows.spec.ts:108:1 › loading, fetch failure and retry (2.8s)
+
+  3 passed (17.5s)

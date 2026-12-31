@@ -5,3 +5,5 @@ test-results/
 *.local
 .env
 output/submission/
+
+/submission.txt

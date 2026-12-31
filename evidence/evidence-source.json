@@ -1,0 +1,201 @@
+[
+  [
+    "1. Project overview",
+    "A React and TypeScript Personal Task Manager. The public JSON file contains 12 labelled sample tasks. Vite builds a static SPA; no database or backend is used. Pages, components, services, types and stores have separate folders. Task changes reset on refresh and the UI explains this.",
+    [
+      [
+        "project-files",
+        "Actual project file listing."
+      ],
+      [
+        "dashboard-1280",
+        "Desktop overview with counts calculated from the sample tasks."
+      ]
+    ]
+  ],
+  [
+    "2. Components and composition",
+    "Six reusable components are implemented: PageHeader, TaskCard, Badge, EmptyState, Field and TaskForm. TaskCard appears on the overview and task list. Field is reused on login, filters and forms. Add and edit share TaskForm. Props and records are typed; no application any types are used.",
+    [
+      [
+        "component-code",
+        "Representative shared components from the actual source."
+      ]
+    ]
+  ],
+  [
+    "3. Data consumption and service layer",
+    "The service fetches public/data/tasks.json using the Vite base path, checks HTTP status and validates the record shape. The Zustand store exposes loading, error and loaded state. A failed request offers retry. Browser evidence deliberately delays and fails the request to demonstrate these states.",
+    [
+      [
+        "13-loading",
+        "Loading state during a delayed JSON request."
+      ],
+      [
+        "14-fetch-error",
+        "Friendly fetch error with a retry button."
+      ],
+      [
+        "11-empty-state",
+        "Search returning no matching tasks."
+      ]
+    ]
+  ],
+  [
+    "4. Routing and navigation",
+    "HashRouter supports GitHub Pages static hosting. The seven route screens are Login, Overview, Task List, Add, Details, Edit and Not Found. Details and edit use a dynamic task ID. Workspace pages share a protected layout. Unknown task IDs and URLs provide a recovery link.",
+    [
+      [
+        "12-not-found",
+        "Unknown URL shows a not-found page."
+      ]
+    ]
+  ],
+  [
+    "5. CRUD functionality",
+    "Create adds a new UUID record to the task store and opens its details. Read uses the task list and details. Edit pre-populates the shared form. Completion updates the status. Delete asks for confirmation with a Keep task action. All updates appear immediately; missing-record mutations are rejected.",
+    [
+      [
+        "08-task-details",
+        "A task created by the browser workflow."
+      ],
+      [
+        "09-edit-task",
+        "Edit form pre-populated with existing values."
+      ],
+      [
+        "10-delete-confirmation",
+        "Explicit delete confirmation and cancellation."
+      ]
+    ]
+  ],
+  [
+    "6. Forms and validation",
+    "Controlled inputs validate title length (3-80), description length (10-500), date presence and validity, and allowed priority and status. Field errors appear after blur and are linked using aria-describedby. Invalid forms disable Save task; submission also validates. Historical due dates are allowed for overdue tasks.",
+    [
+      [
+        "06-validation",
+        "Inline title validation after leaving the field."
+      ],
+      [
+        "07-add-valid",
+        "A valid form ready for submission."
+      ]
+    ]
+  ],
+  [
+    "7. Authentication and protected routes",
+    "The login accepts only public fake credentials student@example.com / demo123. Zustand stores a random demo token in sessionStorage. Protected routes redirect unauthenticated users. Logout clears the token. This is not real security: client code and storage can be changed by the user, and XSS can read sessionStorage. No real credentials should be entered.",
+    [
+      [
+        "01-login-desktop",
+        "Demo login with a warning against real passwords."
+      ],
+      [
+        "02-login-error",
+        "Feedback for incorrect demo credentials."
+      ]
+    ]
+  ],
+  [
+    "8. State management",
+    "Zustand holds shared task records, asynchronous fetch status and authentication. Form inputs, touched fields, search, filters, sort order and delete confirmation stay in local useState. The task store manages the JSON server-state deliberately without adding a caching library. In-memory mutation is synchronous; no misleading simulated network success is claimed.",
+    [
+      [
+        "state-code",
+        "Task store actions and loading state from the implementation."
+      ]
+    ]
+  ],
+  [
+    "9. Responsive design",
+    "CSS uses grid and breakpoints at 800px and 540px. Browser checks cover 375px and 1280px layouts and assert no horizontal document overflow on the task list. Navigation wraps into a separate row and task cards become a single column on mobile.",
+    [
+      [
+        "dashboard-375-viewport",
+        "Overview at 375px, viewport capture."
+      ],
+      [
+        "tasks-375-viewport",
+        "Task list and filters at 375px, viewport capture."
+      ],
+      [
+        "tasks-1280",
+        "Task list at 1280px."
+      ]
+    ]
+  ],
+  [
+    "10. Accessibility",
+    "Semantic layout, associated labels, native controls, focus outlines, a skip link, route focus, described errors and keyboard actions are included. Automated axe checks found no violations on the task list at both tested widths. Lighthouse mobile accessibility snapshots scored 100 for Home and Tasks. These are automated user-flow reports; capture Chrome DevTools Mobile screenshots separately if the exact requested interface is required.",
+    [
+      [
+        "04-keyboard-focus",
+        "Keyboard focus after pressing Tab."
+      ],
+      [
+        "lighthouse-home",
+        "Actual Lighthouse Home accessibility report."
+      ],
+      [
+        "lighthouse-tasks",
+        "Actual Lighthouse Tasks accessibility report."
+      ]
+    ]
+  ],
+  [
+    "11. Testing",
+    "Vitest with React Testing Library runs 13 meaningful unit/component tests covering validation, prefilled forms, task cards, fetch success/failure/malformed data, task mutations, retry and token lifecycle. Three Playwright workflows cover protected login, responsive layouts, CRUD and request failure/retry. The production build runs a strict TypeScript check. Raw output is retained in evidence/reports.",
+    [
+      [
+        "test-code",
+        "Representative actual test source."
+      ],
+      [
+        "test-output",
+        "Saved output from npm test."
+      ],
+      [
+        "browser-output",
+        "Saved output from browser workflows."
+      ]
+    ]
+  ],
+  [
+    "12. GitHub repository and commit history",
+    "Repository: https://github.com/asjath-admin/Personal-Task-Manager. Eight stage branches separate implementation areas and are merged with explicit merge commits. Commit history is real and was produced in this working session; it is not a claim of work over several weeks. Gitignore excludes dependencies, build output and local secrets. Git history and file listing are retained in reports.",
+    [
+      [
+        "git-history",
+        "Actual branch and commit history."
+      ],
+      [
+        "gitignore",
+        "Actual gitignore configuration."
+      ]
+    ]
+  ],
+  [
+    "13. GitHub Pages deployment",
+    "The repository base path is /Personal-Task-Manager/ and routes use hashes. GitHub Actions runs npm ci, npm test and npm run build, then deploys the dist artifact to Pages. GitHub Pages has been enabled for workflow deployment. See evidence/reports/deployment.md for the live verification result and exact run status; configuration alone does not prove deployment success.",
+    [
+      [
+        "live-dashboard",
+        "Live deployed overview, when available."
+      ],
+      [
+        "live-subroute",
+        "Live deployed task details route, when available."
+      ],
+      [
+        "pages-settings",
+        "GitHub Pages configuration, when available."
+      ]
+    ]
+  ],
+  [
+    "14. Reflection and AI declaration",
+    "An AI-assisted technical reflection draft follows. The student must review and personalise it to describe their actual experience before submission. ChatGPT/Codex planned and generated most implementation code, initial documentation, tests and evidence tooling. The student must review and understand the work and accurately declare this assistance. The chosen sessionStorage token is readable by JavaScript and vulnerable to XSS. Student name and number are omitted at the user's request.",
+    []
+  ]
+]
